@@ -30,4 +30,4 @@ class InventoryService:
     def update_status(self, isbn: str, status: BookStatus) -> None:
         book = self.get_book(isbn)
         if book:
-            book.status = status\n
+            book.status = status

@@ -31,4 +31,4 @@ class BillingService:
         
         # BUG 2: Doesn't handle overpayment correctly. If outstanding_fines goes negative, 
         # it should return the change and set outstanding_fines to 0.
-        return 0.0\n
+        return 0.0

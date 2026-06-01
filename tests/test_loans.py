@@ -43,4 +43,4 @@ def test_return_book_decreases_active_loans():
     
     service.return_book(user, loan.loan_id, borrow_date)
     
-    assert user.active_loans == 0, "Active loans should decrease when a book is returned"\n
+    assert user.active_loans == 0, "Active loans should decrease when a book is returned"

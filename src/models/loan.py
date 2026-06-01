@@ -10,4 +10,4 @@ class Loan:
     borrow_date: datetime
     due_date: datetime
     return_date: Optional[datetime] = None
-    fine_paid: bool = False\n
+    fine_paid: bool = False

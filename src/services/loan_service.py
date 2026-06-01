@@ -80,4 +80,4 @@ class LoanService:
         # missing: user.active_loans -= 1
         
         if loan_id in self._active_loans_by_user.get(user.user_id, []):
-            self._active_loans_by_user[user.user_id].remove(loan_id)\n
+            self._active_loans_by_user[user.user_id].remove(loan_id)

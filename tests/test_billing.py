@@ -33,4 +33,4 @@ def test_pay_fine_overpayment():
     change = billing.pay_fine(user, 10.0)
     
     assert user.outstanding_fines == 0.0, "Fines should not go negative"
-    assert change == 5.0, "Should return correct change"\n
+    assert change == 5.0, "Should return correct change"

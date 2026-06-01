@@ -14,4 +14,4 @@ class Book:
     title: str
     author: str
     status: BookStatus = BookStatus.AVAILABLE
-    added_date: datetime = field(default_factory=datetime.now)\n
+    added_date: datetime = field(default_factory=datetime.now)
