@@ -1,0 +1,9 @@
+[project]
+name = "library-manager"
+version = "0.1.0"
+description = "A somewhat complex dummy project with bugs for testing AI fixers."
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest"]\n
