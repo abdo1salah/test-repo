@@ -22,7 +22,7 @@ class LoanService:
             raise PermissionError("User account is suspended.")
             
         # BUG 3: Borrow limit check uses ">" instead of ">="
-        if user.active_loans > self.MAX_LOANS_PER_USER:
+        if user.active_loans >= self.MAX_LOANS_PER_USER:
             raise PermissionError(f"User has reached the maximum of {self.MAX_LOANS_PER_USER} loans.")
             
         if user.outstanding_fines > 10.0:
@@ -76,8 +76,7 @@ class LoanService:
             
         self.inventory.update_status(loan.book_isbn, BookStatus.AVAILABLE)
         
-        # BUG 4: Fails to decrease user.active_loans when book is returned
-        # missing: user.active_loans -= 1
+        user.active_loans -= 1  # Fix: Decrease active_loans when a book is returned
         
         if loan_id in self._active_loans_by_user.get(user.user_id, []):
             self._active_loans_by_user[user.user_id].remove(loan_id)
