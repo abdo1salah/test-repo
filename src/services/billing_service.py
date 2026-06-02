@@ -12,7 +12,7 @@ class BillingService:
             
         # BUG 1: The logic should be (return_date - loan.due_date).days
         # But here it subtracts borrow_date instead of due_date! 
-        days_late = (return_date - loan.borrow_date).days
+        days_late = (return_date - loan.due_date).days
         
         if days_late > 0:
             return days_late * self.DAILY_FINE_RATE
@@ -31,4 +31,9 @@ class BillingService:
         
         # BUG 2: Doesn't handle overpayment correctly. If outstanding_fines goes negative, 
         # it should return the change and set outstanding_fines to 0.
+        if user.outstanding_fines < 0:
+            # Return the change
+            change = -user.outstanding_fines
+            user.outstanding_fines = 0
+            return change
         return 0.0
